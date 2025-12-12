@@ -1,0 +1,453 @@
+
+/* Root-level variables for dynamic spacing */
+:root {
+    --nav-height: 64px;           
+    --mobile-menu-height: 0px;    
+}
+
+body {
+        font-family: 'Inter', sans-serif;
+        background: radial-gradient(ellipse at center, 
+            #001a33 0%, 
+            #000d1a 25%, 
+            #000000 70%, 
+            #000000 100%);
+        background-attachment: fixed;
+        min-height: 100vh;
+    }
+
+    .gradient-background {
+        background: radial-gradient(ellipse at center, 
+            #002d40 0%, 
+            #001a33 20%, 
+            #000d1a 40%, 
+            #000000 70%, 
+            #000000 100%);
+        background-attachment: fixed;
+    }
+
+    .hero-gradient {
+        background: radial-gradient(ellipse at center, 
+            #004a66 0%, 
+            #002d40 15%, 
+            #001a33 30%, 
+            #000d1a 50%, 
+            #000000 80%, 
+            #000000 100%);
+        background-attachment: fixed;
+    }
+
+.child-container {
+        border-radius: calc(3.5rem - 1px);
+      }
+
+.glow-backdrop {
+  box-shadow: 0 0 20px 4px rgba(135, 206, 235, 0.4),
+      0 0 40px 8px rgba(135, 206, 235, 0.3),
+      0 0 60px 12px rgba(173, 216, 230, 0.3);
+}
+
+/* Mobile-correct hero height using small viewport unit */
+.svh-hero {
+    min-height: 100svh;
+}
+
+/* Safe-area aware bottom spacing utility for scroll indicator */
+.safe-bottom {
+    bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+/* Smooth scroll behavior for anchor links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Ensure anchor targets aren't hidden behind fixed nav on mobile */
+[id] {
+    scroll-margin-top: calc(var(--nav-height) + var(--mobile-menu-height));
+}
+
+/* Slow bounce animation for scroll cue */
+@keyframes bounce-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+
+.animate-bounce-slow {
+    animation: bounce-slow 1.6s infinite ease-in-out;
+}
+
+    /* Mobile glass dropdown */
+    .mobile-glass {
+        background: rgba(15, 15, 20, 0.35);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35),
+                    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+        transform-origin: top center;
+        transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    /* Desktop GitHub dropdown styles */
+    .github-dropdown {
+        position: relative;
+        display: inline-block;
+    }
+
+    .github-dropdown-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: rgba(15, 15, 20, 0.95);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 0.5rem;
+        min-width: 180px;
+        opacity: 0;
+        transform: translateY(-10px);
+        visibility: hidden;
+        transition: all 0.2s ease-in-out;
+        pointer-events: none;
+    }
+
+    .github-dropdown:hover .github-dropdown-menu {
+        opacity: 1;
+        transform: translateY(0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .github-dropdown-menu a {
+        display: block;
+        padding: 0.75rem 1rem;
+        color: #e5e7eb;
+        transition: all 0.2s ease;
+    }
+
+    .github-dropdown-menu a:hover {
+        background: rgba(135, 206, 235, 0.1);
+        color: #87ceeb;
+    }
+
+    /* Appear animation: scale and fade in when hidden class removed */
+    #mobile-menu {
+        opacity: 0;
+        transform: translateY(-6px) scaleY(0.98);
+        pointer-events: none;
+    }
+    #mobile-menu:not(.hidden) {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+        pointer-events: auto;
+    }
+
+    /* Mobile menu items */
+    #mobile-menu a {
+        color: #e5e7eb; 
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        background: linear-gradient(180deg, rgba(255,255,255,0.00), rgba(255,255,255,0.02));
+        transition: background 200ms ease, color 200ms ease, box-shadow 200ms ease;
+    }
+    #mobile-menu a:last-child {
+        border-bottom: none;
+    }
+    #mobile-menu a:hover {
+        background: rgba(135, 206, 235, 0.15);
+        color: #87ceeb;
+        box-shadow: inset 0 0 0 1px rgba(135, 206, 235, 0.35);
+        text-shadow: 0 0 6px rgba(135, 206, 235, 0.45);
+    }
+    /* Custom 3x3 Grid */
+    .parent {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      grid-column-gap: 1rem; 
+      grid-row-gap: 1rem;    
+    }
+
+    .div1 { grid-area: 1 / 1 / 2 / 3; } 
+    .div2 { grid-area: 1 / 3 / 2 / 4; } 
+    .div3 { grid-area: 2 / 1 / 3 / 2; } 
+    .div4 { grid-area: 2 / 2 / 3 / 4; } 
+    .div5 { grid-area: 3 / 1 / 4 / 4; } 
+
+     .video-container {
+            position: relative;
+            padding-bottom: 56.25%; 
+            height: 0;
+            overflow: hidden;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+          .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        section {
+            position: relative;
+        }
+
+        .glow-effect {
+            box-shadow:
+                0 0 30px rgba(173, 216, 230, 0.4),
+                0 0 60px rgba(135, 206, 235, 0.3),
+                0 0 90px rgba(135, 206, 235, 0.2);
+        }
+
+        nav a:hover {
+            color: #87ceeb !important;
+            text-shadow: 
+                0 0 5px #87ceeb,
+                0 0 10px #87ceeb,
+                0 0 15px #87ceeb,
+                0 0 20px #87ceeb;
+            transition: all 0.3s ease;
+        }
+
+        .purple-gradient-btn {
+            background: #000000;
+            border: 1px solid #333333;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .purple-gradient-btn:hover {
+            background: linear-gradient(135deg, #4169e1, #87ceeb);
+            box-shadow:
+                0 0 10px #87ceeb,
+                0 0 20px #87ceeb,
+                0 0 30px #87ceeb;
+            transform: translateY(-2px);
+            border-color: #87ceeb;
+        }
+
+        .purple-outline-btn {
+            background: #000000;
+            border: 2px solid #333333;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .purple-outline-btn:hover {
+            background: rgba(135, 206, 235, 0.2);
+            border-color: #87ceeb;
+            color: #ffffff;
+            box-shadow:
+                0 0 10px #87ceeb,
+                0 0 20px #87ceeb;
+            text-shadow:
+                0 0 5px #87ceeb;
+        }
+
+        #mobile-menu a:hover {
+            background-color: rgba(135, 206, 235, 0.15) !important;
+            color: #87ceeb !important;
+            text-shadow:
+                0 0 6px rgba(135, 206, 235, 0.45);
+        }
+
+        /* Tech Stack Consistent Alignment */
+        .tech-icon {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            min-height: 180px;
+        }
+
+        .tech-icon img,
+        .tech-icon i {
+            width: 3rem !important;
+            height: 3rem !important;
+            object-fit: contain;
+            flex-shrink: 0;
+            margin-bottom: 1rem;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tech-icon h3 {
+            margin-bottom: 0.5rem;
+            min-height: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tech-icon p {
+            text-align: center;
+            min-height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.25;
+        }
+
+        .tech-icon:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(135, 206, 235, 0.3);
+        }
+
+        /* Contributors Section Styling */
+        .contributor-department {
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .contributor-department h3 {
+            text-align: center;
+            min-height: 2rem;
+            border-bottom: 2px solid #333;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contributor-department:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(135, 206, 235, 0.3);
+        }
+
+        .contributor-department .space-y-4 > div {
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Footer contributors: force one name per line */
+        footer .name-group {
+            flex-direction: column; 
+            gap: 0.5rem;
+        }
+
+        footer .name-group a,
+        footer .name-group button,
+        footer .name-group label {
+            width: 100%;
+            display: block; 
+            text-align: left;
+        }
+
+        /* Model Tabs Styling */
+        .model-tab {
+            background: #000000;
+            border: 2px solid #333333;
+            color: white;
+        }
+
+        .model-tab:hover {
+            background: rgba(135, 206, 235, 0.2);
+            border-color: #87ceeb;
+            color: #ffffff;
+            box-shadow:
+                0 0 10px #87ceeb,
+                0 0 20px #87ceeb;
+            transform: translateY(-2px);
+        }
+
+        .model-tab-active {
+            background: linear-gradient(135deg, #4169e1, #87ceeb);
+            border-color: #87ceeb;
+            box-shadow:
+                0 0 10px #87ceeb,
+                0 0 20px #87ceeb;
+        }
+
+        .model-tab-active:hover {
+            transform: translateY(0);
+        }
+
+        .model-content {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer contributors CSS-only toggle */
+        .footer-contributors {
+            position: relative;
+        }
+        /* hide the checkbox visually */
+        .contributors-toggle {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            border: 0;
+            clip: rect(0 0 0 0);
+            overflow: hidden;
+        }
+
+        /* default state on mobile: extra names hidden, show 'see more' */
+        .footer-contributors .toggle-more,
+        .footer-contributors .toggle-less {
+            display: none; 
+        }
+        .footer-contributors .contributors-extra {
+            display: block;
+        }
+
+        /* Mobile behavior */
+        @media (max-width: 767px) {
+            /* Fit hero within viewport below fixed nav + menu so arrow stays visible */
+            .svh-hero {
+                min-height: calc(100svh - var(--nav-height) - var(--mobile-menu-height));
+            }
+
+            .svh-hero .scroll-indicator {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: max(16px, env(safe-area-inset-bottom));
+                margin-top: 0 !important; 
+                z-index: 50; 
+                pointer-events: auto;
+                opacity: 1;
+                transition: opacity 0.3s ease;
+            }
+            .svh-hero .scroll-indicator a { pointer-events: auto; }
+
+            body {
+                padding-top: calc(var(--nav-height) + var(--mobile-menu-height));
+            }
+
+            .footer-contributors .contributors-extra {
+                display: none; 
+            }
+            .footer-contributors .toggle-more {
+                display: inline-block; 
+            }
+            .contributors-toggle:checked ~ .grid .contributors-extra {
+                display: block; 
+            }
+            .contributors-toggle:checked ~ .grid .name-group .toggle-more {
+                display: none;
+            }
+            .contributors-toggle:checked ~ .grid .contributors-extra .toggle-less {
+                display: inline-block; 
+            }
+        }
+
